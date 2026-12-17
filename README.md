@@ -56,11 +56,29 @@ SQL Server – UPDATE STATISTICS <table-name>;
 
 ## Execution Steps
 Download all artifacts from this repo and perform following steps in order.
+Following steps should be performed in chronological order:
 1. Deploy Azure Database for PostgreSQL and Azure SQL database.
 2. Create databases and tables for both PostgreSQL and SQL Server using the SQL scripts in repo.
 3. Install PostgreSQL “psql” client and “bcp” client for SQL Server on your laptop.
 4. Load PostgreSQL tables using COPY command and SQL Server tables using SSMS Import Flat File Wizard.
 5. Create indexes mentioned in SQL scripts.
 6. Run ANALYZE and STATISTICS commands for PostgreSQL and SQL Server respectively.
-7. Create Fabric Notebook using PySpark script downloaded from repository.
+7. Create a new Workspace and Lakehouse inside of the Workspace.
+8. Import PySpark script downloaded from repository to a Fabric Notebook. Attach the Lakehouse to Notebook using “Add data items”.
+   <img width="1701" height="883" alt="image" src="https://github.com/user-attachments/assets/70a5ac0f-6344-464f-ad17-df0ae4b0d2d2" />
+
+9. Modify the configuration files needed for archive (“postgresql_archive_config.json” or “mssql_archive_config.json”).
+10. Create a Fabric pipeline using the following steps:
+     - Go to Fabric console.
+     - Create a new Workspace and Lakehouse inside of the Workspace.
+     - Use “New Item” to create a Pipeline. Name the pipeline.
+     - Inside of pipeline add a “Lookup” activity.
+       <img width="1405" height="736" alt="image" src="https://github.com/user-attachments/assets/03cb8839-ceaf-414d-add1-833b6def8d1e" />
+       
+     - Go to “Settings” tab and select “Browse all” in “Connection”. Type “lakehouse” in search tab and select the newly created Lakehouse.
+       <img width="1030" height="957" alt="image" src="https://github.com/user-attachments/assets/faf0641d-a085-42d8-bfa4-0ed1299332d9" />
+
+       
+     - A
+
 
