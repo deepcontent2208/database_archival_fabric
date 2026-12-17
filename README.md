@@ -1,3 +1,5 @@
+# Archive Azure Database Tables using Fabric Notebook 
+
 Operational Databases (OLTP) like Azure database for PostgreSQL, Azure SQL Database, etc. are used for transactional purposes. These databases help run applications and businesses. One of the major non-functional elements of OLTP databases is to maintain predictable and low response time (in the range of milliseconds to single digit seconds) or low query latency. As end users use applications that are backed by OLTP relational databases, the response time provided by these databases should be acceptable to end users and in-turn to businesses. 
 
 Because of this responsibility, OLTP databases should be well structured and well maintained.
