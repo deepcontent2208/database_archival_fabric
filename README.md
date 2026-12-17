@@ -26,6 +26,33 @@ Reading data from JDBC sources in parallel needs specific configuration for Spar
 - upperBound – Actual maximum value of partition column, which should match the newest archival record. Taking the same example above, this value should be “2026-06-30”.
 - numPartitions – Maximum number of partitions and parallel tasks that you want Spark to create. Total no. of archival records is approximately evenly distributed across the tasks or spark partitions. This value would also dictate the maximum no. of parallel connections to source database. Note this is the maximum value that can be configured, Spark on Fabric will decide optimal no. of partitions using dynamic partitioning.
 
+Following code snippet shows an example of Spark DataFrame reader on Fabric that uses order_date as the partition column.
+```
+df_src_tbl = spark.read.format('jdbc')\
+                            .option('url', url)\
+                            .option("driver", driver)\
+                            .option('user', db_user)\
+                            .option('password', db_pwd)\
+                            .option('dbtable', '<sql-query>')\
+                            .option('partitionColumn', 'order_date')\
+                            .option('lowerBound', '2026-01-01')\
+                            .option('upperBound' '2026-06-30',)\
+                            .option('numPartitions',10)\
+                            .load()
+```
+
+Total no. records in orders table between order_date of “2026-01-01” and “2026-06-30” may be evenly distributed across 10 partitions. Following picture depicts how the above code might work with no. of connections and tasks. Values for each partition are representation purpose only.
+
+Configuration file can contain one or more tables. Fabric pipeline will read each table information and execute archival script for individual tables. 
+
+Once script execution is complete, archival records should be deleted from tables and table statistics should be refreshed using following commands.
+```
+PostgreSQL -  ANALYZE <table-name>;
+SQL Server – UPDATE STATISTICS <table-name>;
+```
+
+<img width="1727" height="554" alt="image" src="https://github.com/user-attachments/assets/35e9d21b-1d11-40f3-8b4f-a00699b90b2f" />
+
 
 ## Execution Steps
 Download all artifacts from this repo and perform following steps in order.
