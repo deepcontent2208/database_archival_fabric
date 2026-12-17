@@ -77,8 +77,21 @@ Following steps should be performed in chronological order:
        
      - Go to “Settings” tab and select “Browse all” in “Connection”. Type “lakehouse” in search tab and select the newly created Lakehouse.
        <img width="1030" height="957" alt="image" src="https://github.com/user-attachments/assets/faf0641d-a085-42d8-bfa4-0ed1299332d9" />
-
        
-     - A
+     - In “Root folder” select “Files” and “Browse” the configuration file that was uploaded in step 9.
+     - Add a new “ForEach” activity and connect it with Lookup activity as shown below.
+       <img width="1398" height="806" alt="image" src="https://github.com/user-attachments/assets/cdb5b835-6928-44b1-96b0-4ca5e4bba5b6" />
 
+     - In “Items” of “Settings” select “Add dynamic content”. Select LookUp activity name and add “.value” at the end.
+       <img width="885" height="939" alt="image" src="https://github.com/user-attachments/assets/31a9b4d2-d890-4cc2-8398-a5faf1a12a57" />
 
+     - Inside of ForEach add a Notebook activity. Add the Notebook created in step 8.
+     - Expand "Base parameters" and add all the following parameters with "string" data type.
+       <img width="768" height="605" alt="image" src="https://github.com/user-attachments/assets/62a7bc5b-cb1c-4484-8de1-446de0b05fd7" />
+
+     - For values, select "Add dynamic content", select name of ForEach activity and add ".<var_name>" as shown below. e.g. for db_name variable append ".db_name".
+       <img width="894" height="957" alt="image" src="https://github.com/user-attachments/assets/507ee294-1463-487e-a8ac-6686c3cb93dc" />
+
+11.	Execute Fabric pipeline. Output files will be stored in Lakehouse with the following format - 
+
+**Important Note**: Database username and password should never be sent via configuration file. ALWAYS use Service Principal for authentication and authorization purpose.
