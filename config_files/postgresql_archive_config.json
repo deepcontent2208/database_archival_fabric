@@ -1,0 +1,30 @@
+[
+    {
+        "db_name" : "<your-database>",
+        "db_engine" : "postgresql",
+        "db_url" : "<azure-database-for-postgresql-endpoint>",
+        "db_user": "<db-user>",
+        "db_pwd": "<db-pwd>",
+        "src_table_schema" : "<src-schema>",
+        "src_table_name" : "<src-table>",
+        "src_table_part_col_name" : "<src-column>",
+        "src_table_part_col_min_val" :  "<src-column-min-value>",
+        "src_table_part_col_max_val": "<src-column-max-value>",
+        "no_of_spark_partitions": "<no-of-partitions>",
+        "tgt_lakehouse_location" : "<fabric-lakehouse-location>"
+    },
+    {
+        "db_name" : "<your-database>",
+        "db_engine" : "postgresql",
+        "db_url" : "<azure-database-for-postgresql-endpoint>",
+        "db_user": "<db-user>",
+        "db_pwd": "<db-pwd>",
+        "src_table_schema" : "<src-schema>",
+        "src_table_name" : "<src-table>",
+        "src_table_part_col_name" : "<src-column>",
+        "src_table_part_col_min_val" :  "<src-column-min-value>",
+        "src_table_part_col_max_val": "<src-column-max-value>",
+        "no_of_spark_partitions": "<no-of-partitions>",
+        "tgt_lakehouse_location" : "<fabric-lakehouse-location>"
+    }
+]
