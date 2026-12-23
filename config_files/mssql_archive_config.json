@@ -1,0 +1,14 @@
+{
+  "db_name" : "<database-name>",
+  "db_engine" : "mssql",
+  "db_url" : "<azure-sql-server-url>",
+  "db_user": "<mssql-db-user>",
+  "db_pwd": "<db-pwd>",
+  "src_table_schema" : "<table-schema>",
+  "src_table_name" : "<table-name>",
+  "src_table_part_col_name" : "<archival-column-name>",
+  "src_table_part_col_min_val" :  "<min-value-of-archival-column>",
+  "src_table_part_col_max_val": "<max-value-of-archival-column>",
+  "no_of_spark_partitions": "<no-of-spark-partitions>",
+  "tgt_lakehouse_location" : "<target-lakehouse-folder-name>"
+}
